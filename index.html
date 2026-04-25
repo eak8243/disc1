@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>แบบประเมิน DISC พร้อมวิเคราะห์ผล</title>
+  <style>
+    :root{
+      --bg:#f6f7fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+      --line:#e5e7eb; --primary:#2563eb; --primary2:#1d4ed8;
+      --d:#ef4444; --i:#f59e0b; --s:#10b981; --c:#6366f1;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    header{background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:white;padding:42px 20px}
+    .wrap{max-width:1050px;margin:auto}
+    h1{margin:0 0 10px;font-size:clamp(28px,4vw,44px)}
+    h2{margin-top:0}
+    .sub{font-size:18px;opacity:.92;max-width:780px}
+    main{padding:28px 20px 60px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 10px 25px rgba(15,23,42,.06)}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .pill{border-radius:14px;padding:14px;background:#f9fafb;border:1px solid var(--line)}
+    .pill b{display:block;font-size:20px}
+    .note{color:var(--muted);font-size:14px}
+    .question{padding:18px 0;border-top:1px solid var(--line)}
+    .question:first-child{border-top:0}
+    .qtitle{font-weight:700;margin-bottom:10px}
+    .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    label.option{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;cursor:pointer;font-size:14px;text-align:center}
+    label.option:hover{border-color:var(--primary)}
+    input[type=radio]{accent-color:var(--primary)}
+    button{border:0;border-radius:14px;background:var(--primary);color:white;padding:14px 18px;font-weight:700;font-size:16px;cursor:pointer}
+    button:hover{background:var(--primary2)}
+    button.secondary{background:#111827}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .bars{display:grid;gap:12px}
+    .barrow{display:grid;grid-template-columns:40px 1fr 54px;gap:10px;align-items:center}
+    .bar{height:18px;background:#eef2ff;border-radius:999px;overflow:hidden}
+    .fill{height:100%;border-radius:999px;width:0;transition:width .5s ease}
+    .d{background:var(--d)} .i{background:var(--i)} .s{background:var(--s)} .c{background:var(--c)}
+    .result-title{font-size:28px;margin:0 0 8px}
+    .columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .box{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff}
+    ul{padding-left:22px}
+    .hidden{display:none}
+    .warn{background:#fff7ed;border-color:#fed7aa}
+    .footer{font-size:13px;color:var(--muted);margin-top:22px}
+    @media(max-width:760px){.grid,.columns,.scale{grid-template-columns:1fr}.barrow{grid-template-columns:36px 1fr 46px}}
+    @media print{button,.actions{display:none} body{background:white}.card{box-shadow:none}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>แบบประเมิน DISC</h1>
+    <div class="sub">ตอบตามพฤติกรรมที่เป็นจริงในการทำงานส่วนใหญ่ ไม่ใช่สิ่งที่อยากเป็น ระบบจะวิเคราะห์สไตล์หลัก สไตล์รอง จุดแข็ง จุดเสี่ยง วิธีสื่อสาร และแผนพัฒนา</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card warn">
+    <h2>คำแนะนำก่อนเริ่ม</h2>
+    <p>ให้คะแนนแต่ละข้อจาก 1–5 โดย 1 = ไม่ใช่ฉันเลย และ 5 = ใช่ฉันมากที่สุด ผลลัพธ์นี้ใช้เพื่อการพัฒนาตนเองและทีม ไม่ใช่เครื่องมือวินิจฉัยทางจิตวิทยาหรือใช้ตัดสินบุคคลแบบเด็ดขาด</p>
+    <div class="grid">
+      <div class="pill"><b style="color:var(--d)">D</b>Dominance: มุ่งผลลัพธ์ กล้าตัดสินใจ</div>
+      <div class="pill"><b style="color:var(--i)">I</b>Influence: สื่อสาร สร้างแรงจูงใจ</div>
+      <div class="pill"><b style="color:var(--s)">S</b>Steadiness: เสถียร สนับสนุนทีม</div>
+      <div class="pill"><b style="color:var(--c)">C</b>Conscientiousness: รอบคอบ วิเคราะห์</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>ข้อมูลผู้ประเมิน</h2>
+    <label>ชื่อ / ทีม / ตำแหน่ง (ไม่บังคับ)</label>
+    <input id="personName" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px" placeholder="เช่น เอก / ITD / Manager">
+  </section>
+
+  <form id="discForm" class="card">
+    <h2>คำถามประเมิน</h2>
+    <p class="note">มีทั้งหมด 32 ข้อ ใช้เวลาประมาณ 5–8 นาที</p>
+    <div id="questions"></div>
+    <div class="actions">
+      <button type="submit">วิเคราะห์ผล</button>
+      <button type="button" class="secondary" onclick="resetForm()">เริ่มใหม่</button>
+    </div>
+  </form>
+
+  <section id="result" class="card hidden">
+    <h2 class="result-title">ผลการประเมิน DISC</h2>
+    <p id="who" class="note"></p>
+
+    <div class="bars" id="bars"></div>
+
+    <div class="card" style="margin:22px 0 0">
+      <h2 id="profileName"></h2>
+      <p id="profileSummary"></p>
+      <p><b>รูปแบบคะแนน:</b> <span id="scorePattern"></span></p>
+    </div>
+
+    <div class="columns">
+      <div class="box"><h3>จุดแข็งที่โดดเด่น</h3><ul id="strengths"></ul></div>
+      <div class="box"><h3>ความเสี่ยง / จุดที่ควรระวัง</h3><ul id="risks"></ul></div>
+      <div class="box"><h3>วิธีสื่อสารที่เหมาะกับคุณ</h3><ul id="communication"></ul></div>
+      <div class="box"><h3>แรงจูงใจและสภาพแวดล้อมที่เหมาะ</h3><ul id="motivation"></ul></div>
+      <div class="box"><h3>เมื่อต้องทำงานกับสไตล์อื่น</h3><ul id="workWith"></ul></div>
+      <div class="box"><h3>แผนพัฒนา 30 วัน</h3><ul id="development"></ul></div>
+    </div>
+
+    <div class="actions">
+      <button onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+      <button class="secondary" onclick="copyResult()">คัดลอกผลลัพธ์</button>
+    </div>
+    <div class="footer">หมายเหตุ: คะแนนสูงไม่ได้แปลว่า “ดีกว่า” คะแนนต่ำ แต่สะท้อนพฤติกรรมที่ใช้บ่อยกว่าในบริบทการทำงาน</div>
+  </section>
+</main>
+
+<script>
+const questions = [
+  ["D","ฉันตัดสินใจเร็วเมื่อมีข้อมูลเพียงพอ"],
+  ["D","ฉันชอบเป้าหมายที่ท้าทายและวัดผลได้ชัดเจน"],
+  ["D","เมื่อเกิดปัญหา ฉันมักเข้าไปจัดการทันที"],
+  ["D","ฉันกล้าโต้แย้งเมื่อเห็นว่าทิศทางไม่ถูกต้อง"],
+  ["D","ฉันให้ความสำคัญกับผลลัพธ์มากกว่าขั้นตอน"],
+  ["D","ฉันสบายใจกับการแข่งขันหรือแรงกดดัน"],
+  ["D","ฉันชอบเป็นคนขับเคลื่อนงานให้เดินหน้า"],
+  ["D","ฉันไม่ชอบการประชุมที่ยืดเยื้อโดยไม่มีข้อสรุป"],
+
+  ["I","ฉันสนุกกับการพูดคุยและเชื่อมโยงผู้คน"],
+  ["I","ฉันมักสร้างบรรยากาศเชิงบวกให้ทีม"],
+  ["I","ฉันชอบนำเสนอไอเดียใหม่ ๆ ให้คนอื่นฟัง"],
+  ["I","ฉันโน้มน้าวคนอื่นได้ดีผ่านเรื่องเล่าหรือพลังงาน"],
+  ["I","ฉันได้รับพลังจากการทำงานร่วมกับผู้คน"],
+  ["I","ฉันแสดงความรู้สึกและความคิดเห็นค่อนข้างเปิดเผย"],
+  ["I","ฉันมักมองเห็นโอกาสมากกว่าข้อจำกัด"],
+  ["I","ฉันชอบงานที่มีความหลากหลายและไม่จำเจ"],
+
+  ["S","ฉันเป็นคนใจเย็นและรับฟังผู้อื่นได้ดี"],
+  ["S","ฉันชอบทำงานในทีมที่ไว้ใจกันและช่วยเหลือกัน"],
+  ["S","ฉันให้ความสำคัญกับความสัมพันธ์ระยะยาว"],
+  ["S","ฉันมักทำงานต่อเนื่องจนเสร็จโดยไม่หวือหวา"],
+  ["S","ฉันไม่ชอบการเปลี่ยนแปลงกะทันหันโดยไม่มีเหตุผล"],
+  ["S","ฉันมักเป็นคนประสานให้ทีมทำงานราบรื่น"],
+  ["S","ฉันให้เวลากับคนอื่นเมื่อเขาต้องการความช่วยเหลือ"],
+  ["S","ฉันชอบสภาพแวดล้อมที่มั่นคงและคาดการณ์ได้"],
+
+  ["C","ฉันชอบตรวจสอบข้อมูลก่อนสรุปหรือตัดสินใจ"],
+  ["C","ฉันให้ความสำคัญกับคุณภาพ ความถูกต้อง และมาตรฐาน"],
+  ["C","ฉันสังเกตรายละเอียดที่คนอื่นอาจมองข้าม"],
+  ["C","ฉันชอบมีหลักฐาน เหตุผล หรือข้อมูลสนับสนุน"],
+  ["C","ฉันทำงานได้ดีเมื่อมีโครงสร้างและเกณฑ์ชัดเจน"],
+  ["C","ฉันระมัดระวังความเสี่ยงก่อนลงมือ"],
+  ["C","ฉันชอบปรับปรุงระบบหรือกระบวนการให้ดีขึ้น"],
+  ["C","ฉันไม่ชอบงานที่คลุมเครือและเปลี่ยนเงื่อนไขบ่อย"]
+];
+
+const details = {
+  D: {
+    name:"D – Dominance / ผู้นำเชิงผลลัพธ์",
+    summary:"คุณขับเคลื่อนด้วยเป้าหมาย ความเร็ว และผลลัพธ์ ชอบแก้ปัญหา ตัดสินใจ และผลักดันงานให้เกิดความคืบหน้า เหมาะกับบริบทที่ต้องการความชัดเจน การแข่งขัน หรือการเปลี่ยนแปลงเร็ว",
+    strengths:["ตัดสินใจเร็วและรับผิดชอบผลลัพธ์","กล้าเผชิญปัญหาและความขัดแย้ง","ผลักดันทีมให้โฟกัสเป้าหมาย","เหมาะกับงานเร่งด่วน งานยาก หรืองานที่ต้องพลิกสถานการณ์"],
+    risks:["อาจดูแข็งหรือเร่งคนอื่นเกินไป","อาจข้ามรายละเอียดหรือความรู้สึกของทีม","เสี่ยงตัดสินใจเร็วเกินเมื่อข้อมูลยังไม่ครบ","อาจไม่อดทนกับกระบวนการที่ต้องใช้เวลา"],
+    communication:["พูดให้ตรงประเด็น สั้น ชัด มีข้อเสนอ","เริ่มจากผลลัพธ์ที่ต้องการ แล้วค่อยลงรายละเอียด","ขอ feedback เรื่องผลกระทบต่อคนในทีมเป็นระยะ"],
+    motivation:["เป้าหมายชัด อำนาจตัดสินใจพอสมควร","โจทย์ท้าทายและมีตัวชี้วัด","พื้นที่ให้ทดลอง ตัดสินใจ และเห็นผลเร็ว"],
+    workWith:["กับ I: ให้พื้นที่เขานำเสนอ แต่ช่วยสรุป action","กับ S: ลดความเร็วลง อธิบายเหตุผลและผลกระทบ","กับ C: เตรียมข้อมูล หลักฐาน และเกณฑ์ตัดสินใจ"],
+    development:["ก่อนตัดสินใจเรื่องใหญ่ ให้ถามว่า ‘ข้อมูลสำคัญอะไรยังขาด?’","ฝึกฟังโดยไม่รีบแก้ปัญหาอย่างน้อยวันละ 1 ครั้ง","มอบหมายงานพร้อมบริบท ไม่ใช่แค่ deadline","ขอ feedback จากทีมเรื่องความชัดเจนและความรู้สึกปลอดภัย"]
+  },
+  I: {
+    name:"I – Influence / นักสื่อสารและสร้างแรงบันดาลใจ",
+    summary:"คุณเด่นด้านการสื่อสาร ความสัมพันธ์ และการสร้างพลังให้คนรอบตัว มักมองเห็นโอกาสและชวนคนเข้ามามีส่วนร่วม เหมาะกับงานที่ต้องโน้มน้าว สร้างเครือข่าย นำเสนอ หรือเริ่มไอเดียใหม่",
+    strengths:["สร้างความสัมพันธ์และบรรยากาศทีมได้ดี","นำเสนอไอเดียและโน้มน้าวผู้คน","มองโลกเชิงบวกและเห็นโอกาสใหม่","ช่วยให้ทีมเปิดใจและกล้าลองสิ่งใหม่"],
+    risks:["อาจข้ามรายละเอียดหรือ follow-up ไม่ครบ","อาจพูดมากกว่าฟังเมื่ออินกับไอเดีย","เสี่ยงรับปากมากเกินไป","อาจเบื่องานซ้ำหรือขั้นตอนละเอียด"],
+    communication:["ใช้พลังการเล่าเรื่องควบคู่ข้อมูลสำคัญ","สรุปสิ่งที่ตกลงเป็นลายลักษณ์อักษรหลังคุย","ตั้ง deadline และเจ้าของงานให้ชัดทุกครั้ง"],
+    motivation:["งานที่ได้พบผู้คน นำเสนอ หรือสร้างผลกระทบ","อิสระในการคิดและทดลอง","การยอมรับ ชื่นชม และ feedback เชิงบวก"],
+    workWith:["กับ D: เตรียมประเด็นให้กระชับและเน้นผลลัพธ์","กับ S: ให้เวลาเขาคิดและเน้นความไว้วางใจ","กับ C: เตรียมข้อมูลรองรับไอเดีย ไม่ใช้แค่ความรู้สึก"],
+    development:["ใช้ checklist หลังประชุมทุกครั้ง","จำกัดไอเดียหลักให้เหลือ 1–3 เรื่องต่อรอบ","ฝึกถามคำถามก่อนเสนอความเห็น","กันเวลา 15 นาทีต่อวันเพื่อติดตามงานที่รับปาก"]
+  },
+  S: {
+    name:"S – Steadiness / ผู้สนับสนุนที่มั่นคง",
+    summary:"คุณเด่นด้านความอดทน ความสม่ำเสมอ และการดูแลความสัมพันธ์ในทีม เป็นคนที่ทำให้ระบบและคนทำงานร่วมกันได้อย่างราบรื่น เหมาะกับงานที่ต้องประสาน สนับสนุน และรักษาความต่อเนื่อง",
+    strengths:["รับฟังดีและสร้างความไว้วางใจ","ทำงานต่อเนื่อง มีวินัย และน่าเชื่อถือ","ช่วยลดความตึงเครียดในทีม","เข้าใจความต้องการของผู้อื่นและสนับสนุนได้ดี"],
+    risks:["อาจหลีกเลี่ยงความขัดแย้งจนปัญหาค้าง","อาจตัดสินใจช้าเมื่อต้องเปลี่ยนแปลงเร็ว","เสี่ยงรับภาระคนอื่นมากเกินไป","อาจไม่พูดความต้องการของตนเองอย่างชัดเจน"],
+    communication:["พูดความเห็นของตนเองให้ชัดขึ้น โดยใช้เหตุผลและผลกระทบ","ขอเวลาปรับตัวเมื่อมีการเปลี่ยนแปลง","ตั้งขอบเขตงานและภาระรับผิดชอบให้ชัด"],
+    motivation:["ทีมที่ไว้วางใจ มีความเคารพ และไม่เปลี่ยนทิศทางบ่อยเกินไป","บทบาทที่เห็นคุณค่าของการสนับสนุน","แผนงานที่ชัดและการเปลี่ยนแปลงที่มีเหตุผล"],
+    workWith:["กับ D: สรุปประเด็นและบอกสิ่งที่ต้องการอย่างตรงไปตรงมา","กับ I: ใช้พลังเขาช่วยเปิดการสื่อสาร แต่ขอ action ให้ชัด","กับ C: ทำงานร่วมกันได้ดีผ่านโครงสร้างและความละเอียด"],
+    development:["ฝึกพูด ‘ไม่’ หรือ ‘ขอต่อรอง deadline’ อย่างสุภาพ","เมื่อไม่เห็นด้วย ให้พูดภายใน 24 ชั่วโมง ไม่ปล่อยค้าง","เลือก 1 เรื่องต่อสัปดาห์ที่คุณจะเสนอความเห็นก่อนถูกถาม","เตรียมแผนรองรับการเปลี่ยนแปลงล่วงหน้า"]
+  },
+  C: {
+    name:"C – Conscientiousness / นักวิเคราะห์ที่รอบคอบ",
+    summary:"คุณเด่นด้านความแม่นยำ มาตรฐาน และการคิดเป็นระบบ ชอบตัดสินใจบนข้อมูลและเหตุผล เหมาะกับงานที่ต้องวิเคราะห์ ตรวจสอบคุณภาพ วางระบบ ลดความเสี่ยง หรือปรับปรุงกระบวนการ",
+    strengths:["วิเคราะห์ลึกและตรวจสอบความถูกต้องได้ดี","รักษามาตรฐานและคุณภาพงาน","เห็นความเสี่ยงและช่องโหว่ของระบบ","ตัดสินใจอย่างมีเหตุผลและมีหลักฐาน"],
+    risks:["อาจใช้เวลานานเกินไปก่อนตัดสินใจ","อาจดูวิจารณ์หรือจับผิดมากกว่าสนับสนุน","เสี่ยงยึดมาตรฐานจนยืดหยุ่นน้อย","อาจไม่สื่อสารความคิดจนคนอื่นไม่เข้าใจเหตุผล"],
+    communication:["อธิบายข้อสรุปก่อน แล้วค่อยแสดงข้อมูลสนับสนุน","แยก ‘ข้อเท็จจริง’ ‘ความเสี่ยง’ และ ‘ข้อเสนอ’ ให้ชัด","ระบุระดับความมั่นใจและสิ่งที่ต้องตัดสินใจตอนนี้"],
+    motivation:["ข้อมูลครบ เกณฑ์ชัด และเวลาเพียงพอในการวิเคราะห์","งานที่ต้องใช้ความเชี่ยวชาญและความถูกต้อง","สภาพแวดล้อมที่ให้คุณค่ากับมาตรฐานและเหตุผล"],
+    workWith:["กับ D: สรุป insight สำคัญและตัวเลือก ไม่ลงรายละเอียดทั้งหมดทันที","กับ I: รับฟังภาพใหญ่ก่อนค่อยช่วยทำให้เป็นระบบ","กับ S: ให้ความชัดเจนและความมั่นใจเรื่องขั้นตอน"],
+    development:["ตั้ง timebox ในการวิเคราะห์ก่อนตัดสินใจ","ฝึกให้ข้อเสนอเชิงบวกควบคู่กับข้อกังวล","ระบุว่าอะไรคือ ‘ดีพอสำหรับตอนนี้’","แชร์ rationale ให้ทีมเข้าใจก่อนลงรายละเอียด"]
+  }
+};
+
+function renderQuestions(){
+  const box = document.getElementById("questions");
+  box.innerHTML = questions.map((q, idx) => `
+    <div class="question">
+      <div class="qtitle">${idx+1}. ${q[1]}</div>
+      <div class="scale">
+        ${[1,2,3,4,5].map(n => `
+          <label class="option"><input required type="radio" name="q${idx}" value="${n}"> ${n}</label>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function pct(score){ return Math.round((score-8)/(40-8)*100); }
+
+function addList(id, items){
+  document.getElementById(id).innerHTML = items.map(x=>`<li>${x}</li>`).join("");
+}
+
+function analyze(e){
+  e.preventDefault();
+  const scores = {D:0,I:0,S:0,C:0};
+  questions.forEach((q, idx)=>{
+    scores[q[0]] += Number(document.querySelector(`input[name=q${idx}]:checked`).value);
+  });
+  const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const primary = sorted[0][0], secondary = sorted[1][0];
+  const primaryInfo = details[primary], secondaryInfo = details[secondary];
+
+  const pattern = sorted.map(([k,v])=>`${k} ${v}/40 (${pct(v)}%)`).join(" · ");
+  const blendName = primary === secondary ? primaryInfo.name : `${primary}${secondary} – ${primaryInfo.name.split("–")[1].trim()} + ${secondaryInfo.name.split("–")[1].trim()}`;
+
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("who").textContent = document.getElementById("personName").value ? `ผู้ประเมิน: ${document.getElementById("personName").value}` : "";
+  document.getElementById("profileName").textContent = `สไตล์หลัก: ${blendName}`;
+  document.getElementById("profileSummary").textContent =
+    `${primaryInfo.summary} สไตล์รองของคุณคือ ${secondaryInfo.name} ซึ่งทำให้พฤติกรรมหลักมีมิติของ ${secondaryInfo.summary}`;
+  document.getElementById("scorePattern").textContent = pattern;
+
+  const colorClass = {D:"d",I:"i",S:"s",C:"c"};
+  document.getElementById("bars").innerHTML = ["D","I","S","C"].map(k=>`
+    <div class="barrow">
+      <b>${k}</b>
+      <div class="bar"><div class="fill ${colorClass[k]}" style="width:${pct(scores[k])}%"></div></div>
+      <b>${scores[k]}</b>
+    </div>
+  `).join("");
+
+  addList("strengths", [...primaryInfo.strengths, `สไตล์รอง ${secondary} ช่วยเสริม: ${secondaryInfo.strengths[0]}`]);
+  addList("risks", [...primaryInfo.risks, `เมื่อกดดันมาก อาจแสดงด้านเสี่ยงของ ${secondary}: ${secondaryInfo.risks[0]}`]);
+  addList("communication", primaryInfo.communication);
+  addList("motivation", primaryInfo.motivation);
+  addList("workWith", primaryInfo.workWith);
+  addList("development", primaryInfo.development);
+
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetForm(){
+  document.getElementById("discForm").reset();
+  document.getElementById("result").classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function copyResult(){
+  const text = document.getElementById("result").innerText;
+  navigator.clipboard.writeText(text).then(()=>alert("คัดลอกผลลัพธ์แล้ว"));
+}
+
+renderQuestions();
+document.getElementById("discForm").addEventListener("submit", analyze);
+</script>
+</body>
+</html>
